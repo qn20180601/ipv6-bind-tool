@@ -8,6 +8,13 @@
 set -e
 MODE=add
 if [ "$1" = "del" ] || [ "$1" = "delete" ] || [ "$1" = "remove" ]; then MODE=del; shift; fi
+if [ -z "$1" ]; then
+  echo "请选择操作:"
+  echo "  1) 生成绑定 IPv6 地址"
+  echo "  2) 卸载已生成的 IPv6 地址"
+  read -p "输入 1 或 2 (默认 1): " CHOICE
+  if [ "$CHOICE" = "2" ]; then MODE=del; fi
+fi
 COUNT=$1
 START=${2:-2}
 if [ -z "$COUNT" ]; then
